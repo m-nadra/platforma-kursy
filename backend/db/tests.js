@@ -4,7 +4,8 @@ export async function getTestBySubchapter(idPodrozdzial) {
   return queryOne(
     `SELECT id_test, id_podrozdzial
      FROM testy
-     WHERE id_podrozdzial = :idPodrozdzial`,
+     WHERE id_podrozdzial = :idPodrozdzial
+     ORDER BY id_test DESC LIMIT 1`,
     { idPodrozdzial }
   );
 }

@@ -1,4 +1,5 @@
-import { query, queryOne } from './pool.js';
+import { pool, query, queryOne } from './pool.js';
+import { readCourseQuiz } from '../services/courseQuiz.js';
 
 export async function listChaptersByCourse(idKurs) {
   return query(
@@ -59,12 +60,16 @@ export async function getMaterialById(id) {
   );
 }
 
-export async function getCourseStructure(idKurs) {
+export async function getCourseStructure(idKurs, { includeSolutions = true } = {}) {
   const chapters = await listChaptersByCourse(idKurs);
   for (const chapter of chapters) {
     const subchapters = await listSubchaptersByChapter(chapter.id_rozdzial);
     for (const sub of subchapters) {
       sub.materialy = await listMaterialsBySubchapter(sub.id_podrozdzial);
+      if (sub.rodzaj === 'test') {
+        const latest = await queryOne('SELECT id_test FROM testy WHERE id_podrozdzial = :id ORDER BY id_test DESC LIMIT 1', { id: sub.id_podrozdzial });
+        sub.test = latest ? await readCourseQuiz(pool, latest.id_test, sub.id_podrozdzial, includeSolutions) : null;
+      }
     }
     chapter.podrozdzialy = subchapters;
   }

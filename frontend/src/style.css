@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+.course-content-scrollbar {
+  scrollbar-width: none;
+}
+
+.course-content-scrollbar::-webkit-scrollbar {
+  display: none;
+}
