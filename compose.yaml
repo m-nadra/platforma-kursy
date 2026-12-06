@@ -38,8 +38,8 @@ services:
       FRONTEND_HOST: frontend
       FRONTEND_PORT: 5173
       JWT_SECRET: ${JWT_SECRET}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: gemini-3.5-flash-lite
       MYSQL_HOST: mysql
       MYSQL_PORT: 3306
       MYSQL_DATABASE: mydb
@@ -69,7 +69,7 @@ services:
         - action: rebuild
           path: ./backend/package.json
         - action: rebuild
-          path: ./frontend/package-lock.json
+          path: ./backend/package-lock.json
   mysql:
     image: mysql:oracle@sha256:9d48c42f8341068f199116dfccb919b607c99765b5c61e549a548a43033471a4
     ports:
